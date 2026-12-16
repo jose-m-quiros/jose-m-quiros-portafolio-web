@@ -1,15 +1,14 @@
-import type { MetadataRoute } from 'next';
+import { es } from '@/content/es';
 import { siteConfig } from '@/lib/metadata';
+import type { MetadataRoute } from 'next';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   return [
-    {
-      url: siteConfig.url,
-      lastModified: now,
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
+    { url: siteConfig.url, changeFrequency: 'monthly', priority: 1 },
+    ...es.cases.map((item) => ({
+      url: `${siteConfig.url}/proyectos/${item.slug}`,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
   ];
 }

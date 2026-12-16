@@ -1,61 +1,75 @@
-import { getStructuredData, rootMetadata } from '@/lib/metadata';
-import type { Metadata } from 'next';
-import { Inter, Poppins } from 'next/font/google';
-import { headers } from 'next/headers';
-import I18nProvider from '../components/ui/locale-provider';
+import Footer from '@/components/site/Footer';
+import Header, { type NavLink } from '@/components/site/Header';
+import { getContent } from '@/lib/i18n';
+import { buildRootMetadata, getStructuredData } from '@/lib/metadata';
+import type { Metadata, Viewport } from 'next';
+import { Archivo } from 'next/font/google';
 import './globals.css';
 
-const inter = Inter({
+// Una sola familia variable: el eje de ancho separa títulos, texto y rotulación.
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-inter',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
-const poppins = Poppins({
-  weight: ['300', '400', '500', '600', '700'],
-  subsets: ['latin'],
-  variable: '--font-poppins',
-  display: 'swap',
-});
-
-export const metadata: Metadata = rootMetadata;
-
-function resolveInitialLanguage(acceptLanguage: string | null): 'en' | 'es' {
-  if (!acceptLanguage) return 'en';
-
-  const preferredLanguage = acceptLanguage
-    .split(',')
-    .map((entry, index) => {
-      const [language = '', qualityValue] = entry.trim().toLowerCase().split(';q=');
-      const quality = qualityValue ? Number.parseFloat(qualityValue) : 1;
-      return { language, quality: Number.isFinite(quality) ? quality : 0, index };
-    })
-    .filter(({ language }) => language.startsWith('es') || language.startsWith('en'))
-    .sort(
-      (current, next) => next.quality - current.quality || current.index - next.index
-    )[0]?.language;
-
-  return preferredLanguage?.startsWith('es') ? 'es' : 'en';
+export async function generateMetadata(): Promise<Metadata> {
+  const { locale, c } = await getContent();
+  return buildRootMetadata(locale, c);
 }
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0e1c22' },
+    { media: '(prefers-color-scheme: light)', color: '#edf1f1' },
+  ],
+};
+
+// Se ejecuta antes del primer pintado para evitar el parpadeo de tema.
+const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
+
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const requestHeaders = await headers();
-  const initialLang = resolveInitialLanguage(requestHeaders.get('accept-language'));
-  const structuredData = getStructuredData();
+  const { locale, c } = await getContent();
+
+  const { net, sec } = c.specialties;
+  const links: NavLink[] = [
+    { id: net.id, label: net.nav, area: net.area },
+    { id: sec.id, label: sec.nav, area: sec.area },
+    { id: 'documentacion', label: c.docs.nav },
+    { id: 'complementarias', label: locale === 'es' ? 'Complementarias' : 'More skills' },
+    { id: 'formacion', label: locale === 'es' ? 'Formación' : 'Education' },
+    { id: 'contacto', label: c.contact.title },
+  ];
+  const { menu, close, mainNav, home, switchLanguage, switchTheme } = c.ui;
 
   return (
-    <html lang={initialLang} className="dark scroll-smooth" suppressHydrationWarning>
+    <html
+      lang={locale}
+      className={archivo.variable}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(structuredData),
-          }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(getStructuredData(c)) }}
         />
       </head>
-      <body className={`${inter.variable} ${poppins.variable} font-sans antialiased`}>
-        {/* Theme is applied client-side by ThemeToggle after mount to avoid hydration mismatch */}
-        <I18nProvider initialLang={initialLang}>{children}</I18nProvider>
+      <body>
+        <a href="#contenido" className="skip-link">
+          {c.ui.skip}
+        </a>
+        <Header
+          locale={locale}
+          links={links}
+          ui={{ menu, close, mainNav, home, switchLanguage, switchTheme }}
+        />
+        <main id="contenido" tabIndex={-1}>
+          {children}
+        </main>
+        <Footer />
       </body>
     </html>
   );

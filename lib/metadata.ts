@@ -1,130 +1,62 @@
 import type { Metadata } from 'next';
-import { PROFILE_LINKS } from './constants';
+import { AREAS, PERSON, PROFILE_LINKS } from './constants';
+import type { Content, Locale } from './types';
 
 export const siteConfig = {
-  name: 'Jose Manuel Quiros',
-  title: 'Jose Manuel Quiros | Backend & Cybersecurity Engineer',
-  description:
-    'Backend and cybersecurity portfolio focused on Python, FastAPI, secure APIs, cloud security, automation, DevSecOps and software architecture.',
-  url: process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') || 'https://josemquiros.dev',
-  locale: 'es_CR',
-  keywords: [
-    'Backend Engineer',
-    'Cybersecurity Engineer',
-    'Software Engineer',
-    'Security Analyst',
-    'DevSecOps Engineer',
-    'Cloud Security Engineer',
-    'Python',
-    'FastAPI',
-    'API Security',
-    'OWASP',
-    'Clean Architecture',
-    'Costa Rica',
-  ],
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/$/, '') ||
+    'https://jose-m-quiros-portafolio-web.vercel.app',
 } as const;
 
-export const rootMetadata: Metadata = {
-  metadataBase: new URL(siteConfig.url),
-  title: {
-    default: siteConfig.title,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: siteConfig.description,
-  applicationName: siteConfig.name,
-  keywords: [...siteConfig.keywords],
-  authors: [{ name: siteConfig.name, url: siteConfig.url }],
-  creator: siteConfig.name,
-  publisher: siteConfig.name,
-  alternates: {
-    canonical: '/',
-  },
-  icons: {
-    icon: '/favicon.ico',
-    apple: '/projects/logojm.png',
-  },
-  openGraph: {
-    type: 'profile',
-    locale: siteConfig.locale,
-    url: siteConfig.url,
-    title: siteConfig.title,
-    description: siteConfig.description,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: '/projects/logojm.png',
-        width: 512,
-        height: 512,
-        alt: `${siteConfig.name} professional profile`,
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary',
-    title: siteConfig.title,
-    description: siteConfig.description,
-    images: ['/projects/logojm.png'],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
+export function buildRootMetadata(locale: Locale, c: Content): Metadata {
+  const { title, description } = c.meta;
+  return {
+    metadataBase: new URL(siteConfig.url),
+    title: { default: title, template: `%s | ${PERSON.shortName}` },
+    description,
+    applicationName: PERSON.shortName,
+    authors: [{ name: PERSON.name, url: siteConfig.url }],
+    creator: PERSON.name,
+    alternates: { canonical: '/' },
+    icons: { icon: '/favicon.ico', apple: '/projects/logojm.png' },
+    openGraph: {
+      type: 'website',
+      locale: locale === 'es' ? 'es_CR' : 'en_US',
+      url: '/',
+      title,
+      description,
+      siteName: PERSON.shortName,
     },
-  },
-  category: 'technology',
-};
+    twitter: { card: 'summary_large_image', title, description },
+    robots: { index: true, follow: true },
+    category: 'technology',
+  };
+}
 
-export function getStructuredData() {
+export function getStructuredData(c: Content) {
+  const person = `${siteConfig.url}/#person`;
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Person',
-        '@id': `${siteConfig.url}/#person`,
-        name: siteConfig.name,
+        '@id': person,
+        name: PERSON.name,
         url: siteConfig.url,
         email: PROFILE_LINKS.email,
-        jobTitle: [
-          'Backend Engineer',
-          'Cybersecurity Engineer',
-          'Software Engineer',
-          'DevSecOps Engineer',
-          'Cloud Security Engineer',
-        ],
-        sameAs: [PROFILE_LINKS.github, PROFILE_LINKS.linkedin],
-        knowsAbout: [
-          'Backend Engineering',
-          'Cybersecurity',
-          'Python',
-          'FastAPI',
-          'Cloud Security',
-          'API Security',
-          'OWASP',
-          'DevSecOps',
-          'Software Architecture',
-          'Automation',
-        ],
-      },
-      {
-        '@type': 'WebSite',
-        '@id': `${siteConfig.url}/#website`,
-        name: siteConfig.name,
-        url: siteConfig.url,
-        inLanguage: ['es-CR', 'en'],
-        publisher: { '@id': `${siteConfig.url}/#person` },
+        affiliation: { '@type': 'CollegeOrUniversity', name: 'Universidad Fidélitas' },
+        address: { '@type': 'PostalAddress', addressLocality: 'Atenas', addressCountry: 'CR' },
+        sameAs: [PROFILE_LINKS.github, PROFILE_LINKS.linkedin, PROFILE_LINKS.credlyPersonal],
+        knowsAbout: AREAS.map((area) => c.specialties[area].title),
       },
       {
         '@type': 'ProfilePage',
         '@id': `${siteConfig.url}/#profile`,
         url: siteConfig.url,
-        name: siteConfig.title,
-        description: siteConfig.description,
-        mainEntity: { '@id': `${siteConfig.url}/#person` },
+        name: c.meta.title,
+        description: c.meta.description,
+        inLanguage: ['es-CR', 'en'],
+        mainEntity: { '@id': person },
       },
     ],
   };

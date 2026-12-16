@@ -2,34 +2,43 @@
 
 import Link from 'next/link';
 
-export default function Error({
+const copy = {
+  es: {
+    title: 'No se pudo mostrar esta página',
+    text: 'Puede intentarlo de nuevo o volver al inicio.',
+    retry: 'Reintentar',
+    back: 'Ir al inicio',
+  },
+  en: {
+    title: 'This page could not be displayed',
+    text: 'You can try again or go back to the home page.',
+    retry: 'Try again',
+    back: 'Go to the home page',
+  },
+};
+
+export default function ErrorPage({
   reset,
 }: {
   error: Error & { digest?: string };
   reset: () => void;
 }) {
+  const lang =
+    typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'es';
+  const c = copy[lang];
+
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <section className="section-container flex min-h-screen items-center justify-center">
-        <div className="max-w-xl rounded-xl border bg-card p-8 shadow-sm">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary">
-            Runtime boundary
-          </p>
-          <h1 className="mb-4 text-3xl font-bold">No se pudo renderizar esta vista.</h1>
-          <p className="mb-6 text-muted-foreground">
-            La interfaz capturó el error y mantuvo la aplicación aislada. Puedes reintentar la
-            renderización o volver al inicio.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <button type="button" onClick={reset} className="btn-primary">
-              Reintentar
-            </button>
-            <Link href="/" className="btn-secondary">
-              Volver al inicio
-            </Link>
-          </div>
-        </div>
-      </section>
-    </main>
+    <section className="wrap message-page">
+      <h1>{c.title}</h1>
+      <p>{c.text}</p>
+      <div className="hero-actions">
+        <button type="button" onClick={reset} className="button button-solid">
+          {c.retry}
+        </button>
+        <Link href="/" className="button">
+          {c.back}
+        </Link>
+      </div>
+    </section>
   );
 }
