@@ -5,7 +5,7 @@ import type { MetadataRoute } from 'next';
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: siteConfig.url, changeFrequency: 'monthly', priority: 1 },
-    ...es.cases.map((item) => ({
+    ...es.projects.items.map((item) => ({
       url: `${siteConfig.url}/proyectos/${item.slug}`,
       changeFrequency: 'monthly' as const,
       priority: 0.7,

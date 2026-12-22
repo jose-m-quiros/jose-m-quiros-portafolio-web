@@ -1,4 +1,4 @@
-import type { Area } from '@/lib/types';
+export type Area = 'net' | 'sec' | 'ai' | 'dev' | 'data';
 
 /**
  * Credenciales tomadas de los perfiles públicos de Credly (consulta: 2026-12-16).

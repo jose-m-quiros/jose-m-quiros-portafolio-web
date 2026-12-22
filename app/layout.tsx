@@ -1,16 +1,17 @@
+import MotionProvider from '@/components/motion/MotionProvider';
 import Footer from '@/components/site/Footer';
-import Header, { type NavLink } from '@/components/site/Header';
+import Navbar, { type NavLink } from '@/components/site/Navbar';
 import { getContent } from '@/lib/i18n';
 import { buildRootMetadata, getStructuredData } from '@/lib/metadata';
 import type { Metadata, Viewport } from 'next';
-import { Archivo } from 'next/font/google';
+import { Mona_Sans } from 'next/font/google';
 import './globals.css';
 
-// Una sola familia variable: el eje de ancho separa títulos, texto y rotulación.
-const archivo = Archivo({
+// Una sola familia variable: el eje de ancho separa los titulares del texto.
+const mona = Mona_Sans({
   subsets: ['latin'],
   axes: ['wdth'],
-  variable: '--font-archivo',
+  variable: '--font-mona',
   display: 'swap',
 });
 
@@ -20,56 +21,52 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#0e1c22' },
-    { media: '(prefers-color-scheme: light)', color: '#edf1f1' },
-  ],
+  themeColor: '#09090b',
+  colorScheme: 'dark',
 };
-
-// Se ejecuta antes del primer pintado para evitar el parpadeo de tema.
-const themeScript = `try{var t=localStorage.getItem('theme');if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.classList.add('dark')}catch(e){}`;
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const { locale, c } = await getContent();
+  const { menu, close, mainNav, home, switchLanguage } = c.ui;
 
-  const { net, sec } = c.specialties;
   const links: NavLink[] = [
-    { id: net.id, label: net.nav, area: net.area },
-    { id: sec.id, label: sec.nav, area: sec.area },
-    { id: 'documentacion', label: c.docs.nav },
-    { id: 'complementarias', label: locale === 'es' ? 'Complementarias' : 'More skills' },
-    { id: 'formacion', label: locale === 'es' ? 'Formación' : 'Education' },
-    { id: 'contacto', label: c.contact.title },
+    { id: 'especialidades', label: c.nav.specialties },
+    { id: 'proyectos', label: c.nav.projects },
+    { id: 'disenos', label: c.nav.designs },
+    { id: 'contacto', label: c.nav.contact },
   ];
-  const { menu, close, mainNav, home, switchLanguage, switchTheme } = c.ui;
 
   return (
-    <html
-      lang={locale}
-      className={archivo.variable}
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-    >
+    <html lang={locale} className={`${mona.variable} dark`} data-scroll-behavior="smooth">
       <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(getStructuredData(c)) }}
         />
+        {/* Sin JavaScript, lo que espera su animación de entrada se muestra directamente. */}
+        <noscript>
+          <style>{'[data-reveal]{opacity:1!important;transform:none!important}'}</style>
+        </noscript>
       </head>
       <body>
-        <a href="#contenido" className="skip-link">
+        <a
+          href="#contenido"
+          className="fixed top-3 left-3 z-80 -translate-y-24 rounded-full bg-platinum px-5 py-3 font-medium text-canvas focus:translate-y-0"
+        >
           {c.ui.skip}
         </a>
-        <Header
-          locale={locale}
-          links={links}
-          ui={{ menu, close, mainNav, home, switchLanguage, switchTheme }}
-        />
-        <main id="contenido" tabIndex={-1}>
-          {children}
-        </main>
-        <Footer />
+        <MotionProvider>
+          <Navbar
+            locale={locale}
+            links={links}
+            cta={c.nav.cta}
+            ui={{ menu, close, mainNav, home, switchLanguage }}
+          />
+          <main id="contenido" tabIndex={-1}>
+            {children}
+          </main>
+        </MotionProvider>
+        <Footer copy={c.footer} newTab={c.ui.newTab} />
       </body>
     </html>
   );

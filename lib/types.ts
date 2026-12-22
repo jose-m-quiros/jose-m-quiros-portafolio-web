@@ -1,48 +1,115 @@
 export type Locale = 'es' | 'en';
 
-/** Cada especialidad tiene un color de cable propio en todo el sitio. */
-export type Area = 'net' | 'sec' | 'ai' | 'dev' | 'data';
+export type ProjectImage = {
+  src: string;
+  alt: string;
+  caption: string;
+  /** Nombre corto para el selector de vistas. */
+  label: string;
+  width: number;
+  height: number;
+};
 
 export type Stage = {
   title: string;
   nodes: { name: string; note: string }[];
 };
 
-export type CaseStudy = {
+/**
+ * - flagship: panel a todo el ancho con imagen.
+ * - featured: panel a todo el ancho con demostración interactiva.
+ * - standard: tarjeta de la cuadrícula «Otros desarrollos».
+ */
+export type ProjectTier = 'flagship' | 'featured' | 'standard';
+
+export type ProjectPreview =
+  | { type: 'images'; images: [ProjectImage, ...ProjectImage[]] }
+  | { type: 'demo'; demo: 'parking' };
+
+export type Project = {
   slug: string;
-  area: Area;
-  title: string;
-  shortTitle: string;
-  org: string;
-  role: string;
-  period: string;
+  name: string;
+  tier: ProjectTier;
+  tagline: string;
   summary: string;
   problem: string;
-  objective: string;
-  architecture: string;
+  solution: string;
+  capabilities: { title: string; text: string }[];
+  /** Recorrido de la información dentro del sistema. */
   stages: Stage[];
-  method: string[];
-  results: string[];
-  tech: string[];
-  evidenceNote?: string;
-  website?: string;
-  images?: { src: string; alt: string; caption: string; width: number; height: number }[];
+  /** Con la lista vacía, el detalle omite la sección de tecnologías. */
+  stack: string[];
+  /** Datos comprobables sobre el alcance o el estado del proyecto. */
+  facts?: string[];
+  note?: string;
+  preview?: ProjectPreview;
+  links?: { label: string; href: string }[];
 };
 
-export type Specialty = {
-  area: Area;
+export type SpecimenId = 'tokens' | 'motion' | 'patch' | 'states';
+
+export type DesignItem = {
   id: string;
-  nav: string;
   title: string;
-  lead: string;
-  skills: { label: string; items: string }[];
+  kind: string;
+  rationale: string;
+  view: { type: 'image'; image: ProjectImage } | { type: 'specimen'; specimen: SpecimenId };
 };
 
-export type Proof = {
+export type ContactField = 'name' | 'email' | 'subject' | 'message';
+
+export type SubmitCopy = { idle: string; sending: string; success: string; error: string };
+
+export type ParkingCopy = {
+  title: string;
+  free: string;
+  plan: string;
+  spot: string;
+  statusFree: string;
+  statusTaken: string;
+  enter: string;
+  exit: string;
+  entered: string;
+  left: string;
+  full: string;
+  empty: string;
+  log: string;
+  hint: string;
+};
+
+export type ContractCopy = {
+  caption: string;
   label: string;
-  href: string;
-  /** Qué demuestra esta evidencia en cada especialidad. */
-  why: Partial<Record<Area, string>>;
+  uses: { id: 'form' | 'route' | 'types'; label: string; text: string }[];
+};
+
+export type WorkflowCopy = {
+  record: string;
+  advance: string;
+  restart: string;
+  states: { name: string; rule: string }[];
+};
+
+export type InterfaceCopy = {
+  density: string;
+  comfortable: string;
+  compact: string;
+  grid: string;
+  rows: { name: string; detail: string }[];
+};
+
+export type SpecimenCopy = {
+  tokens: { surface: string; contrast: string; type: string; hint: string };
+  motion: { play: string; curve: string; spring: string; hint: string };
+  patch: {
+    up: string;
+    down: string;
+    simulate: string;
+    running: string;
+    port: string;
+    steps: { title: string; text: string }[];
+  };
+  states: { label: string; options: SubmitCopy; button: SubmitCopy; hint: string };
 };
 
 export type Content = {
@@ -54,100 +121,66 @@ export type Content = {
     mainNav: string;
     home: string;
     switchLanguage: string;
-    switchTheme: string;
-    readCase: string;
-    allCases: string;
-    nextCase: string;
-    verify: string;
     newTab: string;
-    problem: string;
-    objective: string;
-    architecture: string;
-    method: string;
-    results: string;
-    evidence: string;
-    tech: string;
-    role: string;
-    org: string;
-    period: string;
-    skills: string;
+    previous: string;
+    next: string;
+    zoomIn: string;
+    zoomOut: string;
   };
+  nav: { specialties: string; projects: string; designs: string; contact: string; cta: string };
   hero: {
-    headline: string;
+    headline: string[];
     intro: string;
-    ctaCase: string;
-    ctaContact: string;
+    primary: string;
+    secondary: string;
+    pillars: { name: string; text: string }[];
   };
-  rack: {
-    label: string;
-    statusUp: string;
-    statusDown: string;
-    simulate: string;
-    running: string;
-    note: string;
-    steps: { title: string; text: string }[];
-  };
-  profile: {
-    title: string;
-    paragraphs: string[];
-    panelTitle: string;
-    panelHint: string;
-    proofs: Proof[];
-  };
-  specialties: Record<Area, Specialty>;
-  blackmonarch: { explorerTitle: string; explorerHint: string };
-  complementary: {
+  specialties: {
     title: string;
     lead: string;
-    links: Record<'ai' | 'dev' | 'data', { label: string; href: string }>;
+    web: { title: string; text: string; demo: ContractCopy };
+    systems: { title: string; text: string; demo: WorkflowCopy };
+    interfaces: { title: string; text: string; demo: InterfaceCopy };
+    stack: { title: string; text: string; groups: { name: string; items: string[] }[] };
   };
-  docs: {
-    nav: string;
+  projects: {
     title: string;
     lead: string;
-    items: { name: string; text: string }[];
-    note: string;
+    others: string;
+    open: string;
+    openPage: string;
+    views: string;
+    problem: string;
+    solution: string;
+    capabilities: string;
+    flow: string;
+    stack: string;
+    facts: string;
+    back: string;
+    next: string;
+    items: Project[];
+    parking: ParkingCopy;
   };
-  cases: CaseStudy[];
-  education: {
+  designs: {
     title: string;
     lead: string;
-    studies: { title: string; school: string; period: string; text: string }[];
-    coursesLabel: string;
-    courses: string;
-    certsTitle: string;
-    certsNote: string;
-    filterLabel: string;
-    all: string;
-    profiles: string;
-  };
-  stack: {
-    title: string;
-    lead: string;
-    columns: { area: string; practice: string; projects: string; training: string };
-    rows: {
-      area: Area | null;
-      name: string;
-      practice: string;
-      projects: string;
-      training: string;
-    }[];
+    open: string;
+    rationale: string;
+    items: DesignItem[];
+    specimens: SpecimenCopy;
   };
   contact: {
     title: string;
     lead: string;
-    email: string;
-    location: string;
-    locationValue: string;
-    name: string;
-    mail: string;
-    subject: string;
-    message: string;
+    direct: string;
+    fields: Record<ContactField, string>;
     messageHint: string;
-    send: string;
-    sending: string;
-    success: string;
-    error: string;
+    errors: Record<ContactField, string>;
+    submit: SubmitCopy;
+    sent: { title: string; text: string; again: string };
+    failed: string;
+    limited: string;
   };
+  footer: { rights: string; email: string };
   notFound: { title: string; text: string; back: string };
 };

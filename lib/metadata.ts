@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { AREAS, PERSON, PROFILE_LINKS } from './constants';
+import { PERSON, PROFILE_LINKS } from './constants';
 import type { Content, Locale } from './types';
 
 export const siteConfig = {
@@ -44,10 +44,11 @@ export function getStructuredData(c: Content) {
         name: PERSON.name,
         url: siteConfig.url,
         email: PROFILE_LINKS.email,
-        affiliation: { '@type': 'CollegeOrUniversity', name: 'Universidad Fidélitas' },
         address: { '@type': 'PostalAddress', addressLocality: 'Atenas', addressCountry: 'CR' },
-        sameAs: [PROFILE_LINKS.github, PROFILE_LINKS.linkedin, PROFILE_LINKS.credlyPersonal],
-        knowsAbout: AREAS.map((area) => c.specialties[area].title),
+        sameAs: [PROFILE_LINKS.github, PROFILE_LINKS.linkedin],
+        knowsAbout: [c.specialties.web, c.specialties.systems, c.specialties.interfaces].map(
+          ({ title }) => title
+        ),
       },
       {
         '@type': 'ProfilePage',

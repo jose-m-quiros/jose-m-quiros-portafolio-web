@@ -1,5 +1,4 @@
-import Diagram from '@/components/site/Diagram';
-import Shot from '@/components/site/Shot';
+import ProjectDetail from '@/components/site/ProjectDetail';
 import { getContent } from '@/lib/i18n';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -9,120 +8,53 @@ type Props = { params: Promise<{ slug: string }> };
 
 async function load(params: Props['params']) {
   const [{ slug }, { c }] = await Promise.all([params, getContent()]);
-  const index = c.cases.findIndex((entry) => entry.slug === slug);
+  const { items } = c.projects;
+  const index = items.findIndex((project) => project.slug === slug);
   if (index === -1) notFound();
-  return { c, item: c.cases[index], next: c.cases[(index + 1) % c.cases.length] };
+  return { c, project: items[index], next: items[(index + 1) % items.length] };
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { item } = await load(params);
-  const path = `/proyectos/${item.slug}`;
+  const { project } = await load(params);
+  const path = `/proyectos/${project.slug}`;
   return {
-    title: item.shortTitle,
-    description: item.summary,
+    title: project.name,
+    description: project.summary,
     alternates: { canonical: path },
     openGraph: {
       type: 'article',
       url: path,
-      title: item.title,
-      description: item.summary,
+      title: project.name,
+      description: project.summary,
       images: '/opengraph-image',
     },
   };
 }
 
-export default async function CasePage({ params }: Props) {
-  const { c, item, next } = await load(params);
-  const specialty = c.specialties[item.area];
-  const facts = [
-    [c.ui.role, item.role],
-    [c.ui.org, item.org],
-    [c.ui.period, item.period],
-  ].filter(([, value]) => value);
+export default async function ProjectPage({ params }: Props) {
+  const { c, project, next } = await load(params);
 
   return (
-    <article className="case-page" data-area={item.area}>
-      <header className="wrap case-head">
-        <Link href={`/#${specialty.id}`} className="case-area">
-          {specialty.title}
+    <article className="shell max-w-[80rem] pt-28 pb-14 sm:pt-36">
+      <header className="mb-10 sm:mb-12">
+        <Link
+          href="/#proyectos"
+          className="text-[0.95rem] text-steel transition-colors duration-300 hover:text-platinum"
+        >
+          {c.projects.back}
         </Link>
-        <h1>{item.title}</h1>
-        <p className="case-summary">{item.summary}</p>
-        <dl className="case-facts">
-          {facts.map(([label, value]) => (
-            <div key={label}>
-              <dt>{label}</dt>
-              <dd>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        {item.website && (
-          <a
-            href={item.website}
-            className="button button-solid case-website"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            {item.website.replace('https://', '')}
-            <span className="sr-only"> ({c.ui.newTab})</span>
-          </a>
-        )}
+        <h1 className="mt-6 text-display">{project.name}</h1>
+        <p className="mt-7 max-w-3xl text-lead text-steel">{project.summary}</p>
       </header>
 
-      <div className="wrap case-body">
-        <section>
-          <h2>{c.ui.problem}</h2>
-          <p>{item.problem}</p>
-        </section>
-        <section>
-          <h2>{c.ui.objective}</h2>
-          <p>{item.objective}</p>
-        </section>
-        <section id="arquitectura" className="case-wide">
-          <h2>{c.ui.architecture}</h2>
-          <p>{item.architecture}</p>
-          <Diagram stages={item.stages} />
-        </section>
-        <section>
-          <h2>{c.ui.method}</h2>
-          <ol className="method">
-            {item.method.map((step) => (
-              <li key={step}>{step}</li>
-            ))}
-          </ol>
-        </section>
-        <section>
-          <h2>{c.ui.results}</h2>
-          <ul className="points">
-            {item.results.map((result) => (
-              <li key={result}>{result}</li>
-            ))}
-          </ul>
-        </section>
-        {(item.images || item.evidenceNote) && (
-          <section className="case-wide">
-            <h2>{c.ui.evidence}</h2>
-            {item.evidenceNote && <p>{item.evidenceNote}</p>}
-            {item.images?.map((image) => (
-              <Shot key={image.src} {...image} />
-            ))}
-          </section>
-        )}
-        <section className="case-wide">
-          <h2>{c.ui.tech}</h2>
-          <ul className="tech">
-            {item.tech.map((tech) => (
-              <li key={tech}>{tech}</li>
-            ))}
-          </ul>
-        </section>
-      </div>
+      <ProjectDetail project={project} copy={c.projects} newTab={c.ui.newTab} heading="h2" />
 
-      <nav className="wrap case-nav" aria-label={c.ui.nextCase}>
-        <Link href="/#perfil">{c.ui.allCases}</Link>
-        <Link href={`/proyectos/${next.slug}`} data-area={next.area}>
-          <span>{c.ui.nextCase}</span>
-          <strong>{next.shortTitle}</strong>
+      <nav aria-label={c.projects.next} className="mt-14 border-t border-white/10 pt-8 sm:mt-16">
+        <Link href={`/proyectos/${next.slug}`} className="group inline-block">
+          <span className="block text-[0.95rem] text-steel">{c.projects.next}</span>
+          <span className="mt-1 block text-title font-medium transition-transform duration-700 ease-editorial [font-stretch:112%] group-hover:translate-x-2">
+            {next.name}
+          </span>
         </Link>
       </nav>
     </article>

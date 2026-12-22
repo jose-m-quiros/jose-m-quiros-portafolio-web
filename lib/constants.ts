@@ -11,7 +11,4 @@ export const PROFILE_LINKS = {
   credlyUniversity: 'https://www.credly.com/users/jose-manuel-quiros-chaves',
 } as const;
 
-/** Orden de prioridad del perfil profesional. */
-export const AREAS = ['net', 'sec', 'ai', 'dev', 'data'] as const;
-
 export const LANG_COOKIE = 'lang';

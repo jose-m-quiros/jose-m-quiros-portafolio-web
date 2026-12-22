@@ -1,6 +1,8 @@
 'use client';
 
+import { Button } from '@/components/ui/button';
 import Link from 'next/link';
+import { useEffect } from 'react';
 
 const copy = {
   es: {
@@ -17,27 +19,26 @@ const copy = {
   },
 };
 
-export default function ErrorPage({
-  reset,
-}: {
-  error: Error & { digest?: string };
-  reset: () => void;
-}) {
+export default function ErrorPage({ error, retry }: { error: unknown; retry: () => void }) {
   const lang =
     typeof document !== 'undefined' && document.documentElement.lang === 'en' ? 'en' : 'es';
   const c = copy[lang];
 
+  useEffect(() => {
+    console.error(error);
+  }, [error]);
+
   return (
-    <section className="wrap message-page">
-      <h1>{c.title}</h1>
-      <p>{c.text}</p>
-      <div className="hero-actions">
-        <button type="button" onClick={reset} className="button button-solid">
-          {c.retry}
-        </button>
-        <Link href="/" className="button">
-          {c.back}
-        </Link>
+    <section className="shell flex min-h-svh flex-col items-start justify-center py-32">
+      <h1 className="text-title">{c.title}</h1>
+      <p className="mt-5 text-lead text-steel">{c.text}</p>
+      <div className="mt-9 flex flex-wrap gap-3">
+        <Button size="lg" onClick={() => retry()}>
+          <span>{c.retry}</span>
+        </Button>
+        <Button asChild size="lg" variant="outline">
+          <Link href="/">{c.back}</Link>
+        </Button>
       </div>
     </section>
   );
