@@ -1,6 +1,6 @@
 export const PERSON = {
-  name: 'Jose Manuel Quiros Chaves',
-  shortName: 'Jose Manuel Quiros',
+  name: 'Jose Quiros',
+  shortName: 'Jose Quiros',
 } as const;
 
 export const PROFILE_LINKS = {

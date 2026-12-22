@@ -2,7 +2,7 @@ import type { Content } from '@/lib/types';
 
 export const en: Content = {
   meta: {
-    title: 'Jose Manuel Quiros | Networks and cybersecurity',
+    title: 'Jose Quiros | Networks and cybersecurity',
     description:
       'Networking and cybersecurity skills shown through projects: BlackMonarch, a SIEM-lite platform in Python, traffic capture, spikedtech.dev and technical documentation.',
   },
