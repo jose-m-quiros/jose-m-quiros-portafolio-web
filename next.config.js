@@ -20,7 +20,7 @@ const securityHeaders = [
   },
   {
     key: 'Permissions-Policy',
-    value: 'camera=(), geolocation=(), microphone=(), browsing-topics=()',
+    value: 'camera=(), geolocation=(), microphone=()',
   },
   {
     key: 'Referrer-Policy',

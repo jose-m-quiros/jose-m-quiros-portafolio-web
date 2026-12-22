@@ -1,20 +1,24 @@
+import { Button } from '@/components/ui/button';
+import { getContent } from '@/lib/i18n';
+import type { Metadata } from 'next';
 import Link from 'next/link';
 
-export default function NotFound() {
+export async function generateMetadata(): Promise<Metadata> {
+  const { c } = await getContent();
+  return { title: c.notFound.title };
+}
+
+export default async function NotFound() {
+  const { c } = await getContent();
   return (
-    <main className="min-h-screen bg-background text-foreground">
-      <section className="section-container flex min-h-screen items-center justify-center">
-        <div className="max-w-xl rounded-xl border bg-card p-8 text-center shadow-sm">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-wide text-primary">404</p>
-          <h1 className="mb-4 text-3xl font-bold">Ruta no encontrada</h1>
-          <p className="mb-6 text-muted-foreground">
-            Esta página no existe o fue movida durante la evolución del portafolio.
-          </p>
-          <Link href="/" className="btn-primary">
-            Volver al inicio
-          </Link>
-        </div>
-      </section>
-    </main>
+    <section className="shell flex min-h-svh flex-col items-start justify-center py-32">
+      <h1 className="text-title">{c.notFound.title}</h1>
+      <p className="mt-5 max-w-[45ch] text-lead text-steel">{c.notFound.text}</p>
+      <Button asChild size="lg" className="mt-9">
+        <Link href="/">
+          <span>{c.notFound.back}</span>
+        </Link>
+      </Button>
+    </section>
   );
 }
