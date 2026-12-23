@@ -41,6 +41,8 @@ export type Project = {
   stack: string[];
   /** Datos comprobables sobre el alcance o el estado del proyecto. */
   facts?: string[];
+  /** Cifras comprobadas que se muestran en el panel principal. */
+  scale?: { value: string; label: string }[];
   note?: string;
   preview?: ProjectPreview;
   links?: { label: string; href: string }[];
@@ -77,10 +79,46 @@ export type ParkingCopy = {
   hint: string;
 };
 
-export type ContractCopy = {
-  caption: string;
+/** Etapas por las que pasa una petición. stopsAt es el índice del control que la rechaza. */
+export type RequestCopy = {
   label: string;
-  uses: { id: 'form' | 'route' | 'types'; label: string; text: string }[];
+  request: string;
+  response: string;
+  caption: string;
+  gates: { name: string; check: string }[];
+  states: Record<'pending' | 'passed' | 'blocked' | 'skipped', string>;
+  cases: {
+    id: string;
+    label: string;
+    stopsAt: number | null;
+    status: number;
+    title: string;
+    body: string;
+  }[];
+};
+
+export type DetectionCopy = {
+  threshold: string;
+  window: string;
+  caption: string;
+  sources: Record<'person' | 'burst' | 'slow', string>;
+  /** {s} se sustituye por el segundo de la alerta. */
+  verdicts: Record<'detected' | 'missed' | 'quiet' | 'falseAlarm', string>;
+  outcomes: Record<'solved' | 'sensitive' | 'blind', string>;
+};
+
+export type LedgerCopy = {
+  entries: { original: string; altered: string }[];
+  previous: string;
+  hash: string;
+  alter: string;
+  restore: string;
+  verified: string;
+  mismatch: string;
+  untrusted: string;
+  intact: string;
+  /** {n} se sustituye por el número de la entrada alterada. */
+  broken: string;
 };
 
 export type WorkflowCopy = {
@@ -127,7 +165,14 @@ export type Content = {
     zoomIn: string;
     zoomOut: string;
   };
-  nav: { specialties: string; projects: string; designs: string; contact: string; cta: string };
+  nav: {
+    specialties: string;
+    projects: string;
+    security: string;
+    designs: string;
+    contact: string;
+    cta: string;
+  };
   hero: {
     headline: string[];
     intro: string;
@@ -138,7 +183,8 @@ export type Content = {
   specialties: {
     title: string;
     lead: string;
-    web: { title: string; text: string; demo: ContractCopy };
+    api: { title: string; text: string; demo: RequestCopy };
+    detection: { title: string; text: string; demo: DetectionCopy };
     systems: { title: string; text: string; demo: WorkflowCopy };
     interfaces: { title: string; text: string; demo: InterfaceCopy };
     stack: { title: string; text: string; groups: { name: string; items: string[] }[] };
@@ -160,6 +206,12 @@ export type Content = {
     next: string;
     items: Project[];
     parking: ParkingCopy;
+  };
+  security: {
+    title: string;
+    lead: string;
+    ledger: LedgerCopy & { title: string; text: string };
+    risks: { scenario: string; name: string; defense: string }[];
   };
   designs: {
     title: string;

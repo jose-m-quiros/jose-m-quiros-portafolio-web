@@ -16,7 +16,7 @@ export default function WorkflowDemo({ copy }: { copy: WorkflowCopy }) {
   const finished = step === last;
 
   return (
-    <div className="rounded-lg border border-white/8 bg-well p-4 sm:p-6">
+    <div className="flex flex-1 flex-col rounded-lg border border-white/8 bg-well p-4 sm:p-6">
       <div className="flex items-center justify-between gap-4">
         <p className="font-medium">{copy.record}</p>
         <Button
@@ -28,7 +28,7 @@ export default function WorkflowDemo({ copy }: { copy: WorkflowCopy }) {
         </Button>
       </div>
 
-      <ol className="mt-5">
+      <ol className="mt-5 flex flex-1 flex-col justify-between">
         {copy.states.map((state, index) => {
           const current = index === step;
           const done = index < step || finished;

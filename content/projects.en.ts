@@ -1,21 +1,32 @@
 import type { Project, ProjectImage } from '@/lib/types';
 
 export const blackmonarchOperations: ProjectImage = {
-  src: '/projects/blackmonarch-operaciones.webp',
-  width: 2160,
-  height: 1350,
+  src: '/projects/bm-operaciones.webp',
+  width: 1908,
+  height: 954,
   label: 'Operations',
-  alt: 'BlackMonarch operations center with demo data: indicators, events per hour, distribution by type and recent alerts.',
-  caption: 'Operations center. Screen recreated with demo data. The interface is in Spanish.',
+  alt: 'BlackMonarch operations center: a ring with unresolved alerts by severity, totals, events over the last 24 hours and distribution by type.',
+  caption: 'Operations center. Real capture from a local environment. The interface is in Spanish.',
 };
 
-export const blackmonarchCapture: ProjectImage = {
-  src: '/projects/blackmonarch-captura.webp',
-  width: 2160,
-  height: 1350,
-  label: 'Network capture',
-  alt: 'BlackMonarch network capture screen with demo data: traffic, protocols and a packet list showing a possible port scan.',
-  caption: 'Network capture. Screen recreated with demo data. The interface is in Spanish.',
+export const blackmonarchMonitors: ProjectImage = {
+  src: '/projects/bm-monitores.webp',
+  width: 1908,
+  height: 1190,
+  label: 'Monitors',
+  alt: 'BlackMonarch monitors screen: target availability, global scanner control and one configured target with its findings.',
+  caption:
+    'Monitors. Real capture from a local environment, with the target hidden. The interface is in Spanish.',
+};
+
+export const blackmonarchCalibration: ProjectImage = {
+  src: '/projects/bm-calibracion.webp',
+  width: 1592,
+  height: 762,
+  label: 'Calibration',
+  alt: 'BlackMonarch Ollama calibration screen: operator feedback, diagnostics, latency budget and false negative control.',
+  caption:
+    'Local model calibration. Real capture from a local environment. The interface is in Spanish.',
 };
 
 export const projects: Project[] = [
@@ -97,14 +108,23 @@ export const projects: Project[] = [
       'Docker Compose',
       'pytest',
     ],
+    scale: [
+      { value: 'Over 3,000', label: 'automated tests' },
+      { value: 'Over 300', label: 'API routes' },
+      { value: '8 modules', label: 'by domain, with boundaries checked on every integration' },
+      { value: '33 controls', label: 'for payment auditing based on PCI-DSS' },
+    ],
     facts: [
       'More than 3,000 automated tests on Windows and Debian.',
       'Payment audit module with 33 controls based on PCI-DSS v4.0.1 and 97% code coverage.',
       'Critical findings from the audit of its own code, fixed.',
       'In active development. Validated in a local environment, not certified for production.',
     ],
-    note: 'The screens are recreations with made-up data, so no information from the application is exposed. The repository is private; I can show the platform on request.',
-    preview: { type: 'images', images: [blackmonarchOperations, blackmonarchCapture] },
+    note: 'The captures are real and were taken in a local environment; sensitive data is hidden. The repository is private; I can show the platform on request.',
+    preview: {
+      type: 'images',
+      images: [blackmonarchOperations, blackmonarchMonitors, blackmonarchCalibration],
+    },
   },
   {
     slug: 'sistema-de-parqueos',
@@ -140,38 +160,6 @@ export const projects: Project[] = [
     stack: [],
     note: 'The board demonstrates the flow with made-up data and was built for this portfolio. It is not a screenshot of the system.',
     preview: { type: 'demo', demo: 'parking' },
-  },
-  {
-    slug: 'control-de-horas',
-    name: 'Time Tracker',
-    tier: 'standard',
-    tagline: 'Hour tracking with cloud backup and a weekly PDF report.',
-    summary:
-      'A web application to record each person’s entry and exit, calculate weekly totals and deliver the finished report.',
-    problem:
-      'Adding up hours by hand every week takes time and leaves errors that are hard to trace, especially with shifts that cross midnight.',
-    solution:
-      'Hours are calculated as they are typed, saved automatically and synced across devices. At the end of the week, the report takes one click.',
-    capabilities: [
-      {
-        title: 'Automatic calculation',
-        text: 'Daily and weekly totals, including shifts that end after midnight.',
-      },
-      {
-        title: 'Real-time sync',
-        text: 'Changes reach the other devices, and wait in a queue if the connection drops.',
-      },
-      {
-        title: 'Backups and reports',
-        text: 'Earlier versions can be restored, with a weekly report in PDF.',
-      },
-    ],
-    stages: [
-      { title: 'Entry', nodes: [{ name: 'Browser', note: 'Start and end time per day' }] },
-      { title: 'Sync', nodes: [{ name: 'Supabase', note: 'Data and live changes' }] },
-      { title: 'Delivery', nodes: [{ name: 'PDF', note: 'Report for the week' }] },
-    ],
-    stack: ['JavaScript', 'HTML', 'CSS', 'Supabase', 'jsPDF'],
   },
   {
     slug: 'matriculas-y-api-vehiculos',
@@ -210,5 +198,37 @@ export const projects: Project[] = [
       { title: 'Data', nodes: [{ name: 'SQL Server', note: 'Relational model' }] },
     ],
     stack: ['C#', 'ASP.NET Core', 'SQL Server', 'OpenAPI', 'GitHub Actions'],
+  },
+  {
+    slug: 'control-de-horas',
+    name: 'Time Tracker',
+    tier: 'standard',
+    tagline: 'Hour tracking with cloud backup and a weekly PDF report.',
+    summary:
+      'A web application to record each person’s entry and exit, calculate weekly totals and deliver the finished report.',
+    problem:
+      'Adding up hours by hand every week takes time and leaves errors that are hard to trace, especially with shifts that cross midnight.',
+    solution:
+      'Hours are calculated as they are typed, saved automatically and synced across devices. At the end of the week, the report takes one click.',
+    capabilities: [
+      {
+        title: 'Automatic calculation',
+        text: 'Daily and weekly totals, including shifts that end after midnight.',
+      },
+      {
+        title: 'Real-time sync',
+        text: 'Changes reach the other devices, and wait in a queue if the connection drops.',
+      },
+      {
+        title: 'Backups and reports',
+        text: 'Earlier versions can be restored, with a weekly report in PDF.',
+      },
+    ],
+    stages: [
+      { title: 'Entry', nodes: [{ name: 'Browser', note: 'Start and end time per day' }] },
+      { title: 'Sync', nodes: [{ name: 'Supabase', note: 'Data and live changes' }] },
+      { title: 'Delivery', nodes: [{ name: 'PDF', note: 'Report for the week' }] },
+    ],
+    stack: ['JavaScript', 'HTML', 'CSS', 'Supabase', 'jsPDF'],
   },
 ];

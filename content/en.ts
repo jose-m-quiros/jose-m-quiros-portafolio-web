@@ -1,11 +1,11 @@
-import { blackmonarchCapture, blackmonarchOperations, projects } from '@/content/projects.en';
+import { blackmonarchCalibration, blackmonarchOperations, projects } from '@/content/projects.en';
 import type { Content } from '@/lib/types';
 
 export const en: Content = {
   meta: {
-    title: 'Jose Quiros | Custom software, web and interfaces',
+    title: 'Jose Quiros | Backend development and cybersecurity',
     description:
-      'Full-stack development, custom management systems and interface design. Own projects: BlackMonarch, Parking System and other tools.',
+      'Backend development with a cybersecurity focus: APIs, data and threat detection. Own projects: BlackMonarch, Parking System and other tools.',
   },
   ui: {
     skip: 'Skip to content',
@@ -23,58 +23,121 @@ export const en: Content = {
   nav: {
     specialties: 'Expertise',
     projects: 'Projects',
+    security: 'Security',
     designs: 'Designs',
     contact: 'Contact',
     cta: 'Let’s talk',
   },
   hero: {
-    headline: ['I design and build', 'custom software.'],
+    headline: ['I build software', 'that defends itself.'],
     intro:
-      'I’m Jose Quiros, a full-stack developer. I create management systems, web applications and complete interfaces, from the data model to the last state of a button.',
+      'I’m Jose Quiros, a backend developer focused on cybersecurity. I create APIs, data models and threat detection, along with the interface that makes it all understandable.',
     primary: 'Explore projects',
     secondary: 'Let’s talk',
     pillars: [
       {
-        name: 'Full-stack development',
-        text: 'Interface, API and database solved as a single product.',
+        name: 'Backend development',
+        text: 'APIs, data and background jobs that stay up when something fails.',
       },
       {
-        name: 'Custom systems',
-        text: 'Platforms that follow the real operation, with its rules and exceptions.',
+        name: 'Cybersecurity',
+        text: 'Detection, access control and evidence from the first line of code.',
       },
       {
-        name: 'UI/UX design',
-        text: 'Screens that are clear, accessible and consistent from start to finish.',
+        name: 'Clear interfaces',
+        text: 'Screens that turn technical data into decisions.',
       },
     ],
   },
   specialties: {
     title: 'What I do',
-    lead: 'Three areas I work on together, so a product is as well resolved inside as it is outside.',
-    web: {
-      title: 'Web architecture and development',
-      text: 'Fast, scalable applications, typed end to end with Next.js, React and TypeScript.',
+    lead: 'Backend and security as the base, with interfaces to match. You can try every piece below.',
+    api: {
+      title: 'Backend and APIs',
+      text: 'Services in Python and C# with clear contracts. A request only reaches the data if it clears every check.',
       demo: {
-        caption: 'Excerpt from this site’s code',
-        label: 'Where the contract is used',
-        uses: [
-          { id: 'form', label: 'Form', text: 'Points out the error in the field before sending.' },
+        label: 'Type of request',
+        request: 'POST /orders',
+        response: 'Response',
+        caption: 'Simulated in the browser, with no server calls.',
+        gates: [
+          { name: 'Rate limit', check: 'How many requests has this client made?' },
+          { name: 'Identity', check: 'Is the session valid and still active?' },
+          { name: 'Permissions', check: 'Can this role create orders?' },
+          { name: 'Validation', check: 'Does the data meet the contract?' },
+          { name: 'Record', check: 'The order is saved and logged.' },
+        ],
+        states: {
+          pending: 'Waiting',
+          passed: 'Passed',
+          blocked: 'Rejected here',
+          skipped: 'Not run',
+        },
+        cases: [
           {
-            id: 'route',
-            label: 'API route',
-            text: 'Rejects on the server whatever does not comply.',
+            id: 'ok',
+            label: 'Correct',
+            stopsAt: null,
+            status: 201,
+            title: 'Created',
+            body: '{\n  "id": 42,\n  "status": "registered"\n}',
           },
           {
-            id: 'types',
-            label: 'Types',
-            text: 'If the contract changes, the compiler shows what to adjust.',
+            id: 'session',
+            label: 'No session',
+            stopsAt: 1,
+            status: 401,
+            title: 'Unauthorized',
+            body: '{\n  "detail": "Sign in first."\n}',
+          },
+          {
+            id: 'role',
+            label: 'No permission',
+            stopsAt: 2,
+            status: 403,
+            title: 'Forbidden',
+            body: '{\n  "detail": "Missing permission orders:create."\n}',
+          },
+          {
+            id: 'data',
+            label: 'Malformed',
+            stopsAt: 3,
+            status: 422,
+            title: 'Invalid data',
+            body: '{\n  "field": "quantity",\n  "detail": "Must be greater than 0."\n}',
           },
         ],
       },
     },
+    detection: {
+      title: 'Threat detection',
+      text: 'A rule that is too sensitive fills the console with alerts nobody reads. One that is too loose lets the attack through. Find the setting that catches both attacks without bothering the person who just forgot their password.',
+      demo: {
+        threshold: 'Failures before alerting',
+        window: 'Time window',
+        caption:
+          'Each bar is a failed sign-in and the circle is a successful one. Sample data and thresholds, based on MITRE ATT&CK technique T1110.',
+        sources: {
+          person: 'Forgot their password',
+          burst: 'Fast attack',
+          slow: 'Slow attack',
+        },
+        verdicts: {
+          detected: 'Detected at second {s}',
+          missed: 'Goes unnoticed',
+          quiet: 'No alert, as it should be',
+          falseAlarm: 'False alarm at second {s}',
+        },
+        outcomes: {
+          solved: 'Rule calibrated: it catches both attacks and no alert is wasted.',
+          sensitive: 'Too sensitive: it flags someone who just forgot their password.',
+          blind: 'At least one attack slips through. Try more time or fewer failures.',
+        },
+      },
+    },
     systems: {
-      title: 'Management systems and business logic',
-      text: 'Complete platforms from scratch: operational control, complex flows, APIs and data handling.',
+      title: 'Business logic and data',
+      text: 'Models and workflows that follow the real operation, with rules the system enforces.',
       demo: {
         record: 'Sample order',
         advance: 'Advance',
@@ -88,8 +151,8 @@ export const en: Content = {
       },
     },
     interfaces: {
-      title: 'Interface design and design systems',
-      text: 'Accessible components with Radix and shadcn/ui, micro-interactions and product-grade aesthetics.',
+      title: 'Interfaces and design systems',
+      text: 'Next.js, React and TypeScript with accessible components, so technical work makes sense at first glance.',
       demo: {
         density: 'List density',
         comfortable: 'Comfortable',
@@ -99,6 +162,7 @@ export const en: Content = {
           { name: 'Color', detail: 'Five surfaces' },
           { name: 'Typography', detail: 'One variable family' },
           { name: 'Motion', detail: 'Two behaviors' },
+          { name: 'Contrast', detail: 'Measured, AA level' },
         ],
       },
     },
@@ -107,16 +171,40 @@ export const en: Content = {
       text: 'I choose the tool based on the problem. I have used everything listed here in projects.',
       groups: [
         {
+          name: 'Backend',
+          items: [
+            'Python',
+            'FastAPI',
+            'C#',
+            'ASP.NET Core',
+            'Celery',
+            'WebSockets',
+            'OpenAPI',
+            'pytest',
+          ],
+        },
+        {
+          name: 'Security',
+          items: [
+            'WebAuthn',
+            'TOTP',
+            'JWT',
+            'RBAC',
+            'YARA',
+            'Scapy',
+            'Semgrep',
+            'Bandit',
+            'MITRE ATT&CK',
+            'OWASP Top 10',
+          ],
+        },
+        { name: 'Data', items: ['PostgreSQL', 'SQL Server', 'Redis', 'SQLite', 'Supabase'] },
+        { name: 'Local AI', items: ['Ollama', 'scikit-learn'] },
+        { name: 'Delivery', items: ['Docker Compose', 'GitHub Actions', 'Git'] },
+        {
           name: 'Interface',
           items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Framer Motion'],
         },
-        {
-          name: 'Server',
-          items: ['Python', 'FastAPI', 'C#', 'ASP.NET Core', 'WebSockets', 'OpenAPI'],
-        },
-        { name: 'Data', items: ['PostgreSQL', 'SQL Server', 'SQLite', 'Redis', 'Supabase'] },
-        { name: 'Security', items: ['JWT', 'MFA', 'RBAC', 'CSP', 'OWASP Top 10'] },
-        { name: 'Delivery', items: ['Git', 'GitHub Actions', 'Docker Compose', 'pytest'] },
       ],
     },
   },
@@ -153,6 +241,62 @@ export const en: Content = {
       hint: 'Tap a space to take it or free it.',
     },
   },
+  security: {
+    title: 'Applied security',
+    lead: 'Specific risks and how I solved them in BlackMonarch.',
+    ledger: {
+      title: 'A log that gives tampering away',
+      text: 'Each audit entry stores the SHA-256 hash of the previous one. Alter any of them and see what happens to the rest.',
+      entries: [
+        { original: '08:02 An account signs in', altered: '09:47 An account signs in' },
+        { original: '08:05 A monitor is turned off', altered: '08:05 A monitor is reviewed' },
+        { original: '08:09 300 records are exported', altered: '08:09 3 records are exported' },
+        { original: '08:12 The account signs out', altered: '08:06 The account signs out' },
+      ],
+      previous: 'Previous',
+      hash: 'Hash',
+      alter: 'Alter',
+      restore: 'Restore',
+      verified: 'Verified',
+      mismatch: 'Hash does not match',
+      untrusted: 'Not guaranteed',
+      intact: 'Chain intact: all four entries check out.',
+      broken:
+        'Entry {n} no longer matches its hash. The chain breaks there and the change is in plain sight.',
+    },
+    risks: [
+      {
+        scenario: 'A monitor points at the internal network',
+        name: 'SSRF and DNS switching',
+        defense:
+          'Every address is resolved and validated before the request, and the connection is pinned to that IP. Changing the DNS afterwards achieves nothing.',
+      },
+      {
+        scenario: 'A log entry hides orders for the AI',
+        name: 'Prompt injection',
+        defense:
+          'Text is scored before it reaches the model. If it looks like an attempt to manipulate it, it is not sent and the case is marked as suspicious.',
+      },
+      {
+        scenario: 'A password is stolen',
+        name: 'Account access',
+        defense:
+          'The password alone is not enough: there is a second factor with TOTP or WebAuthn keys, role-based permissions, lockout after failed attempts and sessions that can be revoked.',
+      },
+      {
+        scenario: 'A scanner is compromised',
+        name: 'Least privilege',
+        defense:
+          'It runs in a read-only container, without the application’s secrets and with a database user limited to the tables it needs.',
+      },
+      {
+        scenario: 'Everything goes down mid-capture',
+        name: 'Evidence continuity',
+        defense:
+          'The sensor writes each frame to disk before sending it, and the queue holds it until it is processed. When it comes back, it resumes what was pending.',
+      },
+    ],
+  },
   designs: {
     title: 'Designs',
     lead: 'Screens, visual systems and components. Open them to look closely or try them out.',
@@ -164,7 +308,7 @@ export const en: Content = {
         title: 'Operations center',
         kind: 'BlackMonarch screen',
         rationale:
-          'What is urgent reads first: four indicators on top, the trend in the middle and the alerts below, with the detail needed to act. Red is reserved for what demands attention.',
+          'The ring first answers how much is unresolved and how serious it is. Totals wait on the right and activity sits below. Gold only marks where you are; the other colors show severity.',
         view: { type: 'image', image: blackmonarchOperations },
       },
       {
@@ -200,12 +344,12 @@ export const en: Content = {
         view: { type: 'specimen', specimen: 'states' },
       },
       {
-        id: 'captura',
-        title: 'Network capture',
+        id: 'calibracion',
+        title: 'AI calibration',
         kind: 'BlackMonarch screen',
         rationale:
-          'The technical table keeps fixed columns and aligned figures for effortless comparison. Color identifies the protocol, and the possible scan appears next to the title instead of buried in rows.',
-        view: { type: 'image', image: blackmonarchCapture },
+          'Each tool explains what it changes before anyone touches it. The main action is gold; the one that erases what was learned is red and set apart.',
+        view: { type: 'image', image: blackmonarchCalibration },
       },
     ],
     specimens: {
@@ -248,7 +392,7 @@ export const en: Content = {
     },
   },
   contact: {
-    title: 'What do you need to build?',
+    title: 'What do you need to build or protect?',
     lead: 'Tell me the problem and where it stands. I will reply by email.',
     direct: 'Also through',
     fields: { name: 'Name', email: 'Email', subject: 'Subject', message: 'Message' },

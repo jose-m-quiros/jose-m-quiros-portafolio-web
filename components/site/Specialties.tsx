@@ -1,7 +1,8 @@
 import { RevealGroup, RevealItem } from '@/components/motion/Reveal';
 import SpotlightCard from '@/components/motion/SpotlightCard';
-import ContractDemo from '@/components/site/demos/ContractDemo';
+import DetectionDemo from '@/components/site/demos/DetectionDemo';
 import InterfaceDemo from '@/components/site/demos/InterfaceDemo';
+import RequestDemo from '@/components/site/demos/RequestDemo';
 import WorkflowDemo from '@/components/site/demos/WorkflowDemo';
 import SectionHeading from '@/components/site/SectionHeading';
 import type { Content } from '@/lib/types';
@@ -19,7 +20,7 @@ function Tile({ title, text, children }: TileProps) {
 }
 
 export default function Specialties({ copy }: { copy: Content['specialties'] }) {
-  const { web, systems, interfaces, stack } = copy;
+  const { api, detection, systems, interfaces, stack } = copy;
 
   return (
     <section
@@ -31,14 +32,25 @@ export default function Specialties({ copy }: { copy: Content['specialties'] }) 
 
       <RevealGroup className="grid gap-4 lg:grid-cols-12">
         <RevealItem className="min-w-0 lg:col-span-7">
-          <Tile title={web.title} text={web.text}>
-            <ContractDemo copy={web.demo} />
+          <Tile title={api.title} text={api.text}>
+            <RequestDemo copy={api.demo} />
           </Tile>
         </RevealItem>
         <RevealItem className="min-w-0 lg:col-span-5">
           <Tile title={systems.title} text={systems.text}>
             <WorkflowDemo copy={systems.demo} />
           </Tile>
+        </RevealItem>
+        <RevealItem className="min-w-0 lg:col-span-12">
+          <SpotlightCard innerClassName="grid gap-x-12 gap-y-8 p-5 sm:p-9 lg:grid-cols-12">
+            <div className="lg:col-span-4">
+              <h3 className="text-heading">{detection.title}</h3>
+              <p className="mt-3 max-w-[52ch] text-steel">{detection.text}</p>
+            </div>
+            <div className="min-w-0 lg:col-span-8">
+              <DetectionDemo copy={detection.demo} />
+            </div>
+          </SpotlightCard>
         </RevealItem>
         <RevealItem className="min-w-0 lg:col-span-5">
           <Tile title={interfaces.title} text={interfaces.text}>

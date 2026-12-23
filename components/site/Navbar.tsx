@@ -89,7 +89,7 @@ export default function Navbar({ locale, links, cta, ui }: Props) {
                   href={`/#${link.id}`}
                   aria-current={active === link.id ? 'location' : undefined}
                   className={cn(
-                    'relative flex h-10 items-center rounded-full px-4 text-[0.95rem] transition-colors duration-300 hover:text-platinum',
+                    'relative flex h-10 items-center rounded-full px-3 text-[0.95rem] lg:px-4 transition-colors duration-300 hover:text-platinum',
                     active === link.id ? 'text-platinum' : 'text-steel'
                   )}
                 >

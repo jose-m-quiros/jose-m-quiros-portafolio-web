@@ -12,11 +12,11 @@ type Props = {
   images: readonly ProjectImage[];
   label: string;
   sizes: string;
-  /** Recorta la parte inferior y acerca la imagen cuando la tarjeta recibe el puntero. */
-  cropped?: boolean;
+  /** Acerca la imagen cuando la tarjeta recibe el puntero. */
+  zoomOnHover?: boolean;
 };
 
-export default function ProjectImages({ images, label, sizes, cropped }: Props) {
+export default function ProjectImages({ images, label, sizes, zoomOnHover }: Props) {
   const [selected, setSelected] = useState(images[0].src);
   const current = images.find((image) => image.src === selected) ?? images[0];
 
@@ -31,14 +31,7 @@ export default function ProjectImages({ images, label, sizes, cropped }: Props) 
           className="mb-5"
         />
       )}
-      <div
-        className={cn(
-          'relative overflow-hidden border border-white/10 bg-well',
-          cropped
-            ? 'aspect-16/10 rounded-t-lg border-b-0 sm:aspect-16/9'
-            : 'aspect-16/10 rounded-lg'
-        )}
-      >
+      <div className="relative aspect-4/3 overflow-hidden rounded-lg border border-white/10 bg-well sm:aspect-2/1">
         {images.map((image) => {
           const visible = image.src === current.src;
           return (
@@ -57,7 +50,7 @@ export default function ProjectImages({ images, label, sizes, cropped }: Props) 
                 sizes={sizes}
                 className={cn(
                   'object-cover object-top-left',
-                  cropped &&
+                  zoomOnHover &&
                     'transition-transform duration-1000 ease-editorial group-hover/card:scale-[1.015]'
                 )}
               />
@@ -65,7 +58,7 @@ export default function ProjectImages({ images, label, sizes, cropped }: Props) 
           );
         })}
       </div>
-      {!cropped && <figcaption className="mt-3 text-sm text-mist">{current.caption}</figcaption>}
+      <figcaption className="mt-3 text-sm text-mist">{current.caption}</figcaption>
     </figure>
   );
 }

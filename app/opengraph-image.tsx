@@ -2,7 +2,7 @@ import { MARK_PATH, MARK_VIEWBOX } from '@/components/brand/mark-path';
 import { PERSON } from '@/lib/constants';
 import { ImageResponse } from 'next/og';
 
-const HEADLINE = ['Diseño y construyo', 'software a medida.'];
+const HEADLINE = ['Construyo sistemas', 'que se defienden.'];
 
 export const alt = `${PERSON.name}. ${HEADLINE.join(' ')}`;
 export const size = { width: 1200, height: 630 };
@@ -23,23 +23,23 @@ export default function OpenGraphImage() {
           padding: 72,
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', width: 640 }}>
+        <div style={{ display: 'flex', flexDirection: 'column', width: 670 }}>
           <div style={{ fontSize: 34, color: '#a1a1aa' }}>{PERSON.name}</div>
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
-              fontSize: 76,
+              fontSize: 72,
               lineHeight: 1.08,
               letterSpacing: -3,
               marginTop: 28,
             }}
           >
-            {/* Palabra por palabra: next/og mide «software» más ancho de lo que lo dibuja. */}
+            {/* Palabra por palabra: next/og mide «Construyo» más ancho de lo que lo dibuja. */}
             {HEADLINE.map((line) => (
-              <div key={line} style={{ display: 'flex', columnGap: 18 }}>
+              <div key={line} style={{ display: 'flex', columnGap: 17 }}>
                 {line.split(' ').map((word) => (
-                  <span key={word} style={{ marginRight: word === 'software' ? -12 : 0 }}>
+                  <span key={word} style={{ marginRight: word === 'Construyo' ? -10 : 0 }}>
                     {word}
                   </span>
                 ))}

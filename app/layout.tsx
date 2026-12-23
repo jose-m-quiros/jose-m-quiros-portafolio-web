@@ -32,6 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const links: NavLink[] = [
     { id: 'especialidades', label: c.nav.specialties },
     { id: 'proyectos', label: c.nav.projects },
+    { id: 'seguridad', label: c.nav.security },
     { id: 'disenos', label: c.nav.designs },
     { id: 'contacto', label: c.nav.contact },
   ];

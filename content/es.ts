@@ -1,11 +1,11 @@
-import { blackmonarchCapture, blackmonarchOperations, projects } from '@/content/projects.es';
+import { blackmonarchCalibration, blackmonarchOperations, projects } from '@/content/projects.es';
 import type { Content } from '@/lib/types';
 
 export const es: Content = {
   meta: {
-    title: 'Jose Quiros | Software a medida, web e interfaces',
+    title: 'Jose Quiros | Desarrollo backend y ciberseguridad',
     description:
-      'Desarrollo full-stack, sistemas de gestión a medida y diseño de interfaces. Proyectos propios: BlackMonarch, Sistema de Parqueos y otras herramientas.',
+      'Desarrollo backend con enfoque en ciberseguridad: API, datos y detección de amenazas. Proyectos propios: BlackMonarch, Sistema de Parqueos y otras herramientas.',
   },
   ui: {
     skip: 'Saltar al contenido',
@@ -23,62 +23,121 @@ export const es: Content = {
   nav: {
     specialties: 'Especialidades',
     projects: 'Proyectos',
+    security: 'Seguridad',
     designs: 'Diseños',
     contact: 'Contacto',
     cta: 'Hablemos',
   },
   hero: {
-    headline: ['Diseño y construyo', 'software a medida.'],
+    headline: ['Construyo sistemas', 'que se defienden.'],
     intro:
-      'Soy Jose Quiros, desarrollador full-stack. Creo sistemas de gestión, aplicaciones web e interfaces completas, del modelo de datos al último estado de un botón.',
+      'Soy Jose Quiros, desarrollador backend con enfoque en ciberseguridad. Creo API, modelos de datos y detección de amenazas, y también la interfaz donde todo eso se entiende.',
     primary: 'Explorar desarrollos',
     secondary: 'Hablemos',
     pillars: [
       {
-        name: 'Desarrollo full-stack',
-        text: 'Interfaz, API y base de datos resueltas como un solo producto.',
+        name: 'Desarrollo backend',
+        text: 'API, datos y tareas en segundo plano que siguen en pie cuando algo falla.',
       },
       {
-        name: 'Sistemas a medida',
-        text: 'Plataformas que siguen la operación real, con sus reglas y excepciones.',
+        name: 'Ciberseguridad',
+        text: 'Detección, control de acceso y evidencia desde la primera línea de código.',
       },
       {
-        name: 'Diseño UI/UX',
-        text: 'Pantallas claras, accesibles y coherentes de principio a fin.',
+        name: 'Interfaces claras',
+        text: 'Pantallas que convierten datos técnicos en decisiones.',
       },
     ],
   },
   specialties: {
     title: 'Qué sé hacer',
-    lead: 'Tres áreas que trabajo juntas, para que un producto esté tan bien resuelto por dentro como por fuera.',
-    web: {
-      title: 'Arquitectura y desarrollo web',
-      text: 'Aplicaciones rápidas, escalables y tipadas de extremo a extremo con Next.js, React y TypeScript.',
+    lead: 'Backend y seguridad como base, con interfaces a la altura. Cada pieza de abajo se puede probar.',
+    api: {
+      title: 'Backend y API',
+      text: 'Servicios en Python y C# con contratos claros. Una petición solo llega a los datos si supera todos los controles.',
       demo: {
-        caption: 'Fragmento del código de este sitio',
-        label: 'Dónde se usa el contrato',
-        uses: [
+        label: 'Tipo de petición',
+        request: 'POST /ordenes',
+        response: 'Respuesta',
+        caption: 'Simulación en el navegador, sin llamadas a un servidor.',
+        gates: [
+          { name: 'Límite de uso', check: '¿Cuántas peticiones lleva este cliente?' },
+          { name: 'Identidad', check: '¿La sesión es válida y sigue vigente?' },
+          { name: 'Permisos', check: '¿Su rol puede crear órdenes?' },
+          { name: 'Validación', check: '¿Los datos cumplen el contrato?' },
+          { name: 'Registro', check: 'Se guarda la orden y queda en la bitácora.' },
+        ],
+        states: {
+          pending: 'En espera',
+          passed: 'Superado',
+          blocked: 'Rechazado aquí',
+          skipped: 'No se ejecuta',
+        },
+        cases: [
           {
-            id: 'form',
-            label: 'Formulario',
-            text: 'Avisa del error en el campo antes de enviar.',
+            id: 'ok',
+            label: 'Correcta',
+            stopsAt: null,
+            status: 201,
+            title: 'Creada',
+            body: '{\n  "id": 42,\n  "estado": "registrada"\n}',
           },
           {
-            id: 'route',
-            label: 'Ruta API',
-            text: 'Rechaza en el servidor lo que no cumple.',
+            id: 'session',
+            label: 'Sin sesión',
+            stopsAt: 1,
+            status: 401,
+            title: 'No autenticado',
+            body: '{\n  "detalle": "Inicie sesión."\n}',
           },
           {
-            id: 'types',
-            label: 'Tipos',
-            text: 'Si el contrato cambia, el compilador señala qué ajustar.',
+            id: 'role',
+            label: 'Sin permiso',
+            stopsAt: 2,
+            status: 403,
+            title: 'Prohibido',
+            body: '{\n  "detalle": "Falta el permiso ordenes:crear."\n}',
+          },
+          {
+            id: 'data',
+            label: 'Mal formada',
+            stopsAt: 3,
+            status: 422,
+            title: 'Datos no válidos',
+            body: '{\n  "campo": "cantidad",\n  "detalle": "Debe ser mayor que 0."\n}',
           },
         ],
       },
     },
+    detection: {
+      title: 'Detección de amenazas',
+      text: 'Una regla muy sensible llena la consola de avisos que nadie lee. Una muy floja deja pasar el ataque. Busque el ajuste que detecta los dos ataques sin molestar a quien solo olvidó su clave.',
+      demo: {
+        threshold: 'Fallos para avisar',
+        window: 'Ventana de tiempo',
+        caption:
+          'Cada barra es un acceso fallido y el círculo, uno correcto. Datos y umbrales de ejemplo, basados en la técnica T1110 de MITRE ATT&CK.',
+        sources: {
+          person: 'Olvidó su clave',
+          burst: 'Ataque rápido',
+          slow: 'Ataque lento',
+        },
+        verdicts: {
+          detected: 'Detectado en el segundo {s}',
+          missed: 'Pasa sin alerta',
+          quiet: 'Sin alerta, como debe ser',
+          falseAlarm: 'Falsa alarma en el segundo {s}',
+        },
+        outcomes: {
+          solved: 'Regla calibrada: detecta los dos ataques y ninguna alerta sobra.',
+          sensitive: 'Demasiado sensible: avisa por alguien que solo olvidó su clave.',
+          blind: 'Se escapa al menos un ataque. Pruebe con más tiempo o con menos fallos.',
+        },
+      },
+    },
     systems: {
-      title: 'Sistemas de gestión y lógica de negocio',
-      text: 'Plataformas completas desde cero: control operativo, flujos complejos, API y manejo de datos.',
+      title: 'Lógica de negocio y datos',
+      text: 'Modelos y flujos que siguen la operación real, con reglas que el sistema hace cumplir.',
       demo: {
         record: 'Orden de ejemplo',
         advance: 'Avanzar',
@@ -92,8 +151,8 @@ export const es: Content = {
       },
     },
     interfaces: {
-      title: 'Diseño de interfaces y design systems',
-      text: 'Componentes accesibles con Radix y shadcn/ui, microinteracciones y estética de producto.',
+      title: 'Interfaces y design systems',
+      text: 'Next.js, React y TypeScript con componentes accesibles, para que lo técnico se entienda a la primera.',
       demo: {
         density: 'Densidad de la lista',
         comfortable: 'Cómoda',
@@ -103,6 +162,7 @@ export const es: Content = {
           { name: 'Color', detail: 'Cinco superficies' },
           { name: 'Tipografía', detail: 'Una familia variable' },
           { name: 'Movimiento', detail: 'Dos comportamientos' },
+          { name: 'Contraste', detail: 'Medido, nivel AA' },
         ],
       },
     },
@@ -111,16 +171,40 @@ export const es: Content = {
       text: 'Elijo la herramienta según el problema. Todo lo que aparece aquí lo he usado en proyectos.',
       groups: [
         {
+          name: 'Backend',
+          items: [
+            'Python',
+            'FastAPI',
+            'C#',
+            'ASP.NET Core',
+            'Celery',
+            'WebSockets',
+            'OpenAPI',
+            'pytest',
+          ],
+        },
+        {
+          name: 'Seguridad',
+          items: [
+            'WebAuthn',
+            'TOTP',
+            'JWT',
+            'RBAC',
+            'YARA',
+            'Scapy',
+            'Semgrep',
+            'Bandit',
+            'MITRE ATT&CK',
+            'OWASP Top 10',
+          ],
+        },
+        { name: 'Datos', items: ['PostgreSQL', 'SQL Server', 'Redis', 'SQLite', 'Supabase'] },
+        { name: 'IA local', items: ['Ollama', 'scikit-learn'] },
+        { name: 'Entrega', items: ['Docker Compose', 'GitHub Actions', 'Git'] },
+        {
           name: 'Interfaz',
           items: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Radix UI', 'Framer Motion'],
         },
-        {
-          name: 'Servidor',
-          items: ['Python', 'FastAPI', 'C#', 'ASP.NET Core', 'WebSockets', 'OpenAPI'],
-        },
-        { name: 'Datos', items: ['PostgreSQL', 'SQL Server', 'SQLite', 'Redis', 'Supabase'] },
-        { name: 'Seguridad', items: ['JWT', 'MFA', 'RBAC', 'CSP', 'OWASP Top 10'] },
-        { name: 'Entrega', items: ['Git', 'GitHub Actions', 'Docker Compose', 'pytest'] },
       ],
     },
   },
@@ -157,6 +241,62 @@ export const es: Content = {
       hint: 'Toque un espacio para ocuparlo o liberarlo.',
     },
   },
+  security: {
+    title: 'Seguridad aplicada',
+    lead: 'Riesgos concretos y cómo los resolví en BlackMonarch.',
+    ledger: {
+      title: 'Una bitácora que delata los cambios',
+      text: 'Cada entrada de auditoría guarda el hash SHA-256 de la anterior. Altere cualquiera y mire qué pasa con las que siguen.',
+      entries: [
+        { original: '08:02 Una cuenta inicia sesión', altered: '09:47 Una cuenta inicia sesión' },
+        { original: '08:05 Se apaga un monitor', altered: '08:05 Se revisa un monitor' },
+        { original: '08:09 Se exportan 300 registros', altered: '08:09 Se exportan 3 registros' },
+        { original: '08:12 La cuenta cierra sesión', altered: '08:06 La cuenta cierra sesión' },
+      ],
+      previous: 'Anterior',
+      hash: 'Hash',
+      alter: 'Alterar',
+      restore: 'Restaurar',
+      verified: 'Verificada',
+      mismatch: 'El hash no coincide',
+      untrusted: 'Sin garantía',
+      intact: 'Cadena íntegra: las cuatro entradas se verifican.',
+      broken:
+        'La entrada {n} ya no coincide con su hash. La cadena se rompe ahí y el cambio queda a la vista.',
+    },
+    risks: [
+      {
+        scenario: 'Un monitor apunta a la red interna',
+        name: 'SSRF y cambio de DNS',
+        defense:
+          'Cada dirección se resuelve y se valida antes de la petición, y la conexión queda fijada a esa IP. Cambiar el DNS después no sirve de nada.',
+      },
+      {
+        scenario: 'Un registro trae órdenes ocultas para la IA',
+        name: 'Inyección de prompts',
+        defense:
+          'El texto se puntúa antes de llegar al modelo. Si parece un intento de manipularlo, no se envía y el caso se marca como sospechoso.',
+      },
+      {
+        scenario: 'Roban una contraseña',
+        name: 'Acceso a cuentas',
+        defense:
+          'La clave sola no alcanza: hay segundo factor con TOTP o llaves WebAuthn, permisos por rol, bloqueo por intentos fallidos y sesiones que se pueden revocar.',
+      },
+      {
+        scenario: 'Un escáner queda comprometido',
+        name: 'Mínimo privilegio',
+        defense:
+          'Trabaja en un contenedor de solo lectura, sin los secretos de la aplicación y con un usuario de base de datos limitado a las tablas que necesita.',
+      },
+      {
+        scenario: 'Todo se cae en plena captura',
+        name: 'Continuidad de la evidencia',
+        defense:
+          'El sensor guarda cada trama en disco antes de enviarla y la cola la retiene hasta procesarla. Al volver, continúa con lo pendiente.',
+      },
+    ],
+  },
   designs: {
     title: 'Diseños',
     lead: 'Pantallas, sistemas visuales y componentes. Ábralos para verlos de cerca o probarlos.',
@@ -168,7 +308,7 @@ export const es: Content = {
         title: 'Centro de operaciones',
         kind: 'Pantalla de BlackMonarch',
         rationale:
-          'Lo urgente se lee primero: cuatro indicadores arriba, la tendencia al centro y las alertas al final, con el detalle para actuar. El rojo se reserva para lo que exige atención.',
+          'El anillo responde primero cuánto falta por resolver y de qué gravedad. Los totales esperan a la derecha y la actividad, debajo. El dorado solo marca dónde está usted; los demás colores indican severidad.',
         view: { type: 'image', image: blackmonarchOperations },
       },
       {
@@ -204,12 +344,12 @@ export const es: Content = {
         view: { type: 'specimen', specimen: 'states' },
       },
       {
-        id: 'captura',
-        title: 'Captura de red',
+        id: 'calibracion',
+        title: 'Calibración de la IA',
         kind: 'Pantalla de BlackMonarch',
         rationale:
-          'La tabla técnica mantiene columnas fijas y cifras alineadas para comparar sin esfuerzo. El color identifica el protocolo y el posible escaneo aparece junto al título, no escondido entre filas.',
-        view: { type: 'image', image: blackmonarchCapture },
+          'Cada herramienta explica qué cambia antes de que alguien la toque. La acción principal va en dorado; la que borra lo aprendido, en rojo y aparte.',
+        view: { type: 'image', image: blackmonarchCalibration },
       },
     ],
     specimens: {
@@ -252,7 +392,7 @@ export const es: Content = {
     },
   },
   contact: {
-    title: '¿Qué necesita construir?',
+    title: '¿Qué necesita construir o proteger?',
     lead: 'Cuénteme el problema y en qué punto está. Le responderé por correo.',
     direct: 'También por',
     fields: {

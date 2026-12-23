@@ -1,21 +1,30 @@
 import type { Project, ProjectImage } from '@/lib/types';
 
 export const blackmonarchOperations: ProjectImage = {
-  src: '/projects/blackmonarch-operaciones.webp',
-  width: 2160,
-  height: 1350,
+  src: '/projects/bm-operaciones.webp',
+  width: 1908,
+  height: 954,
   label: 'Operaciones',
-  alt: 'Centro de operaciones de BlackMonarch con datos de demostración: indicadores, eventos por hora, distribución por tipo y alertas recientes.',
-  caption: 'Centro de operaciones. Pantalla recreada con datos de demostración.',
+  alt: 'Centro de Operaciones de BlackMonarch: un anillo con las alertas sin resolver por severidad, totales, eventos de las últimas 24 horas y distribución por tipo.',
+  caption: 'Centro de Operaciones. Captura real en un entorno local.',
 };
 
-export const blackmonarchCapture: ProjectImage = {
-  src: '/projects/blackmonarch-captura.webp',
-  width: 2160,
-  height: 1350,
-  label: 'Captura de red',
-  alt: 'Pantalla de captura de red de BlackMonarch con datos de demostración: tráfico, protocolos y una lista de paquetes con un posible escaneo de puertos.',
-  caption: 'Captura de red. Pantalla recreada con datos de demostración.',
+export const blackmonarchMonitors: ProjectImage = {
+  src: '/projects/bm-monitores.webp',
+  width: 1908,
+  height: 1190,
+  label: 'Monitores',
+  alt: 'Pantalla Monitores de BlackMonarch: disponibilidad de los objetivos, control global de los escáneres y un objetivo configurado con sus hallazgos.',
+  caption: 'Monitores. Captura real en un entorno local, con el objetivo oculto.',
+};
+
+export const blackmonarchCalibration: ProjectImage = {
+  src: '/projects/bm-calibracion.webp',
+  width: 1592,
+  height: 762,
+  label: 'Calibración',
+  alt: 'Pantalla Calibración Ollama de BlackMonarch: registro de feedback del operador, diagnóstico, presupuesto de latencia y control de falsos negativos.',
+  caption: 'Calibración del modelo local. Captura real en un entorno local.',
 };
 
 /**
@@ -101,14 +110,23 @@ export const projects: Project[] = [
       'Docker Compose',
       'pytest',
     ],
+    scale: [
+      { value: 'Más de 3000', label: 'pruebas automatizadas' },
+      { value: 'Más de 300', label: 'rutas de API' },
+      { value: '8 módulos', label: 'de dominio con límites verificados en cada integración' },
+      { value: '33 controles', label: 'de auditoría de pagos basados en PCI-DSS' },
+    ],
     facts: [
       'Más de 3000 pruebas automatizadas en Windows y Debian.',
       'Módulo de auditoría de pagos con 33 controles basados en PCI-DSS v4.0.1 y 97 % de cobertura de código.',
       'Hallazgos críticos de la auditoría del propio código, corregidos.',
       'En desarrollo activo. Validado en entorno local, sin certificación para producción.',
     ],
-    note: 'Las pantallas son recreaciones con datos inventados, para no exponer información de la aplicación. El repositorio es privado; puedo mostrar la plataforma a quien lo solicite.',
-    preview: { type: 'images', images: [blackmonarchOperations, blackmonarchCapture] },
+    note: 'Las capturas son reales y se tomaron en un entorno local; los datos sensibles están ocultos. El repositorio es privado; puedo mostrar la plataforma a quien lo solicite.',
+    preview: {
+      type: 'images',
+      images: [blackmonarchOperations, blackmonarchMonitors, blackmonarchCalibration],
+    },
   },
   {
     slug: 'sistema-de-parqueos',
@@ -144,38 +162,6 @@ export const projects: Project[] = [
     stack: [],
     note: 'El tablero es una demostración del flujo con datos ficticios, hecha para este portafolio. No es una captura del sistema.',
     preview: { type: 'demo', demo: 'parking' },
-  },
-  {
-    slug: 'control-de-horas',
-    name: 'Control de Horas',
-    tier: 'standard',
-    tagline: 'Registro de horas con respaldo en la nube y reporte semanal en PDF.',
-    summary:
-      'Aplicación web para registrar entradas y salidas por persona, calcular los totales de la semana y entregar el reporte listo.',
-    problem:
-      'Sumar horas a mano cada semana consume tiempo y deja errores difíciles de rastrear, sobre todo con turnos que cruzan la medianoche.',
-    solution:
-      'Las horas se calculan al escribirlas, se guardan solas y se sincronizan entre dispositivos. Al cierre de la semana, el reporte se genera con un clic.',
-    capabilities: [
-      {
-        title: 'Cálculo automático',
-        text: 'Totales por día y por semana, incluidos los turnos que terminan después de medianoche.',
-      },
-      {
-        title: 'Sincronización en tiempo real',
-        text: 'Los cambios llegan a los demás dispositivos y quedan en cola si se pierde la conexión.',
-      },
-      {
-        title: 'Respaldos y reportes',
-        text: 'Versiones anteriores restaurables y reporte semanal en PDF.',
-      },
-    ],
-    stages: [
-      { title: 'Registro', nodes: [{ name: 'Navegador', note: 'Entrada y salida por día' }] },
-      { title: 'Sincronización', nodes: [{ name: 'Supabase', note: 'Datos y cambios en vivo' }] },
-      { title: 'Entrega', nodes: [{ name: 'PDF', note: 'Reporte de la semana' }] },
-    ],
-    stack: ['JavaScript', 'HTML', 'CSS', 'Supabase', 'jsPDF'],
   },
   {
     slug: 'matriculas-y-api-vehiculos',
@@ -214,5 +200,37 @@ export const projects: Project[] = [
       { title: 'Datos', nodes: [{ name: 'SQL Server', note: 'Modelo relacional' }] },
     ],
     stack: ['C#', 'ASP.NET Core', 'SQL Server', 'OpenAPI', 'GitHub Actions'],
+  },
+  {
+    slug: 'control-de-horas',
+    name: 'Control de Horas',
+    tier: 'standard',
+    tagline: 'Registro de horas con respaldo en la nube y reporte semanal en PDF.',
+    summary:
+      'Aplicación web para registrar entradas y salidas por persona, calcular los totales de la semana y entregar el reporte listo.',
+    problem:
+      'Sumar horas a mano cada semana consume tiempo y deja errores difíciles de rastrear, sobre todo con turnos que cruzan la medianoche.',
+    solution:
+      'Las horas se calculan al escribirlas, se guardan solas y se sincronizan entre dispositivos. Al cierre de la semana, el reporte se genera con un clic.',
+    capabilities: [
+      {
+        title: 'Cálculo automático',
+        text: 'Totales por día y por semana, incluidos los turnos que terminan después de medianoche.',
+      },
+      {
+        title: 'Sincronización en tiempo real',
+        text: 'Los cambios llegan a los demás dispositivos y quedan en cola si se pierde la conexión.',
+      },
+      {
+        title: 'Respaldos y reportes',
+        text: 'Versiones anteriores restaurables y reporte semanal en PDF.',
+      },
+    ],
+    stages: [
+      { title: 'Registro', nodes: [{ name: 'Navegador', note: 'Entrada y salida por día' }] },
+      { title: 'Sincronización', nodes: [{ name: 'Supabase', note: 'Datos y cambios en vivo' }] },
+      { title: 'Entrega', nodes: [{ name: 'PDF', note: 'Reporte de la semana' }] },
+    ],
+    stack: ['JavaScript', 'HTML', 'CSS', 'Supabase', 'jsPDF'],
   },
 ];
