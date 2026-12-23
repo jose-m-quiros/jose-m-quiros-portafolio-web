@@ -46,9 +46,12 @@ export function getStructuredData(c: Content) {
         email: PROFILE_LINKS.email,
         address: { '@type': 'PostalAddress', addressLocality: 'Atenas', addressCountry: 'CR' },
         sameAs: [PROFILE_LINKS.github, PROFILE_LINKS.linkedin],
-        knowsAbout: [c.specialties.web, c.specialties.systems, c.specialties.interfaces].map(
-          ({ title }) => title
-        ),
+        knowsAbout: [
+          c.specialties.api,
+          c.specialties.detection,
+          c.specialties.systems,
+          c.specialties.interfaces,
+        ].map(({ title }) => title),
       },
       {
         '@type': 'ProfilePage',

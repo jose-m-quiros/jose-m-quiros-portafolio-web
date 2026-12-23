@@ -55,7 +55,7 @@ export default function InterfaceDemo({ copy }: { copy: InterfaceCopy }) {
         </div>
       </div>
 
-      <ul className="relative mt-5 h-[13.5rem]">
+      <ul className="relative mt-5 h-72">
         {copy.rows.map((row) => (
           <m.li
             key={row.name}

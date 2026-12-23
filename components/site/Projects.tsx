@@ -4,6 +4,7 @@ import { Reveal, RevealGroup, RevealItem } from '@/components/motion/Reveal';
 import SpotlightCard from '@/components/motion/SpotlightCard';
 import ParkingBoard from '@/components/site/demos/ParkingBoard';
 import ProjectDetail from '@/components/site/ProjectDetail';
+import ProjectFlow from '@/components/site/ProjectFlow';
 import ProjectImages from '@/components/site/ProjectImages';
 import SectionHeading from '@/components/site/SectionHeading';
 import { Button } from '@/components/ui/button';
@@ -19,10 +20,25 @@ type Props = {
 
 type PanelProps = { project: Project; copy: Content['projects']; action: React.ReactNode };
 
+/** Facetas de la identidad de BlackMonarch, apenas insinuadas detrás del título. */
+function Facets() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 720 420"
+      fill="none"
+      className="pointer-events-none absolute top-0 right-0 w-[min(60rem,90%)] [mask-image:linear-gradient(215deg,black,transparent_70%)] stroke-white/14"
+    >
+      <path d="M720 0 520 150 330 0M520 150 610 0M520 150 720 250M520 150 400 300 330 0M400 300 720 250M400 300 560 420 720 250M400 300 180 130 330 0M180 130 90 0" />
+    </svg>
+  );
+}
+
 function FlagshipPanel({ project, copy, action }: PanelProps) {
   return (
-    <SpotlightCard innerClassName="pt-8 sm:pt-14 lg:pt-16">
-      <div className="px-6 sm:px-12 lg:px-16">
+    <SpotlightCard innerClassName="px-5 py-8 sm:px-12 sm:py-14 lg:px-16 lg:py-16">
+      <Facets />
+      <div className="relative">
         <h3 className="-ml-[0.04em] text-[clamp(2.5rem,9.4vw,9rem)] leading-[0.95] tracking-[-0.05em]">
           {project.name}
         </h3>
@@ -33,24 +49,30 @@ function FlagshipPanel({ project, copy, action }: PanelProps) {
             <div className="mt-6">{action}</div>
           </div>
         </div>
-        <ul className="mt-12 grid gap-x-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
-          {project.capabilities.map((capability) => (
-            <li key={capability.title} className="border-t border-white/10 py-5">
-              <p className="font-medium">{capability.title}</p>
-              <p className="mt-1.5 text-[0.95rem] leading-relaxed text-steel">{capability.text}</p>
-            </li>
-          ))}
-        </ul>
       </div>
       {project.preview?.type === 'images' && (
-        <div className="mt-8 px-3 sm:px-12 lg:mt-10 lg:px-16">
+        <div className="relative mt-10 lg:mt-12">
           <ProjectImages
             images={project.preview.images}
             label={copy.views}
             sizes="(min-width: 88rem) 78rem, 95vw"
-            cropped
+            zoomOnHover
           />
         </div>
+      )}
+      <div className="mt-10 lg:mt-12">
+        <h4 className="text-heading font-medium [font-stretch:112%]">{copy.flow}</h4>
+        <ProjectFlow stages={project.stages} />
+      </div>
+      {project.scale && (
+        <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-white/10 pt-7 lg:mt-12 lg:grid-cols-4">
+          {project.scale.map((item) => (
+            <div key={item.label} className="flex flex-col-reverse justify-end">
+              <dt className="mt-1 text-[0.95rem] leading-snug text-steel">{item.label}</dt>
+              <dd className="text-heading font-medium [font-stretch:112%]">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
       )}
     </SpotlightCard>
   );
@@ -123,12 +145,12 @@ export default function Projects({ copy, ui }: Props) {
 
       <div className="grid gap-4">
         {byTier('flagship').map((project) => (
-          <Reveal key={project.slug}>
+          <Reveal key={project.slug} className="min-w-0">
             <FlagshipPanel project={project} copy={copy} action={actionFor(project)} />
           </Reveal>
         ))}
         {byTier('featured').map((project) => (
-          <Reveal key={project.slug}>
+          <Reveal key={project.slug} className="min-w-0">
             <FeaturedPanel project={project} copy={copy} action={actionFor(project)} />
           </Reveal>
         ))}
